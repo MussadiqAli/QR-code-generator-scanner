@@ -3,14 +3,15 @@
 How to use this: paste one prompt at a time into Claude Code, in order. Let each step finish, run/test the app, then move to the next prompt. Don't paste multiple steps at once.
 
 **Stack notes before you start:**
+
 - This assumes an Expo project already exists (so Step 1 only sets up the boilerplate inside it, doesn't create a new project).
 - **MMKV** (via `react-native-mmkv`) is used instead of AsyncStorage everywhere. MMKV is a native module, so it requires a **custom dev client / EAS Build** — it will NOT work in plain Expo Go. Same applies later for the camera barcode scanner, AdMob, and IAP steps. Run `npx expo install expo-dev-client` early and build a dev client once you hit the first native module step.
 - **Redux Toolkit** is used for global state (theme, history, settings, purchase/ads-removed status, ad-frequency counters). Since MMKV reads/writes are synchronous (unlike AsyncStorage), slices can read initial state directly from MMKV at store creation — no redux-persist or async loading screens needed for state restoration.
-- **RTK Query** is not needed for most of this app since there's no real backend. It's only introduced later as an *optional* step for the barcode product-lookup feature, if you choose to wire up a real product database API instead of just a web search fallback.
+- **RTK Query** is not needed for most of this app since there's no real backend. It's only introduced later as an _optional_ step for the barcode product-lookup feature, if you choose to wire up a real product database API instead of just a web search fallback.
 
 ---
 
-## STEP 1 — Boilerplate Setup: Theme, Colors, Fonts, MMKV, Redux Store
+## STEP 1 — Boilerplate Setup: Theme, Colors, Fonts, MMKV, Redux Store (DONE)
 
 ```
 This is an existing Expo project (do not run `create-expo-app` or scaffold a new project — work inside the current one). Set up the following base architecture for a QR Scanner & Generator app:
@@ -56,7 +57,7 @@ Do not add app navigation screens yet — just the boilerplate, MMKV setup, Redu
 
 ---
 
-## STEP 2 — Navigation Structure (Splash, Bottom Tabs, Stack)
+## STEP 2 — Navigation Structure (Splash, Bottom Tabs, Stack) (DONE)
 
 ```
 Set up the full navigation structure using React Navigation. Remove the test screen from Step 1.
@@ -83,13 +84,13 @@ Confirm navigation works: app should open to splash, then land on Home tab with 
 
 ---
 
-## STEP 3 — Home Screen UI
+## STEP 3 — Home Screen UI (DONE)
 
 ```
 Build out the real Home screen (src/screens/HomeScreen.js).
 
 Layout from top to bottom:
-1. Header: app name/logo on the left, settings gear icon on the right (navigates to Settings tab)
+1. Header: (create a header component with necessary props, back arrow button, right item/icon/button etc) app name/logo on the left, settings gear icon on the right (navigates to Settings tab)
 2. Two large primary action cards side by side (or stacked on small screens):
    - "Scan" card with a scan icon — navigates to ScannerScreen modal
    - "Create" card with a QR icon — navigates to Create tab

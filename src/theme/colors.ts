@@ -2,6 +2,8 @@ export type ThemeColors = {
   primary: string;
   primaryLight: string;
   primaryDark: string;
+  onPrimary: string;       // text / icons placed on a primary-colored surface
+  onPrimaryMuted: string;  // secondary text / icons on a primary-colored surface
   background: string;
   surface: string;
   surfaceVariant: string;
@@ -20,6 +22,8 @@ export const lightColors: ThemeColors = {
   primary: "#2563EB",
   primaryLight: "#60A5FA",
   primaryDark: "#1E40AF",
+  onPrimary: "#FFFFFF",
+  onPrimaryMuted: "rgba(255, 255, 255, 0.75)",
   background: "#FFFFFF",
   surface: "#F8FAFC",
   surfaceVariant: "#E2E8F0",
@@ -38,6 +42,8 @@ export const darkColors: ThemeColors = {
   primary: "#3B82F6",
   primaryLight: "#60A5FA",
   primaryDark: "#1D4ED8",
+  onPrimary: "#FFFFFF",
+  onPrimaryMuted: "rgba(255, 255, 255, 0.75)",
   background: "#0B1120",
   surface: "#1E293B",
   surfaceVariant: "#334155",

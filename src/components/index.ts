@@ -1,4 +1,6 @@
 export { default as Background } from "./Background";
+export { default as Header } from "./Header";
+export type { HeaderRightAction } from "./Header";
 export { Text } from "./Text";
 export type { FontSize, FontWeight } from "./Text";
 
